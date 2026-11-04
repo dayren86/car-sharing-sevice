@@ -47,7 +47,8 @@ public class CarServiceImpl implements CarService {
     public CarDto updateCar(Long id, Integer inventory) {
         Car carById = findCarById(id);
         if (inventory < 0) {
-            throw new NegativeInventoryException("");
+            throw new NegativeInventoryException(
+                    "There are currently no available " + carById.getModel() + " cars for rent.");
         }
         carMapper.updateCar(carById, inventory);
         carRepository.save(carById);
